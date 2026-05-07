@@ -1,0 +1,68 @@
+client.py
+import socket
+
+SERVER_IP = "localhost"
+SERVER_PORT = 8002
+FORMAT = "utf-8"
+
+# Create socket
+client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+# Connect to server
+client_socket.connect((SERVER_IP, SERVER_PORT))
+
+# Read file
+with open("data/abc.txt", "r") as file:
+    data = file.read()
+
+# Send file name
+client_socket.send("abc.txt".encode(FORMAT))
+msg = client_socket.recv(1024)
+print(msg.decode(FORMAT))
+
+# Send file data
+client_socket.send(data.encode(FORMAT))
+msg = client_socket.recv(1024)
+print(msg.decode(FORMAT))
+
+client_socket.close()
+
+
+server.py
+import socket
+
+SERVER_IP = "localhost"
+SERVER_PORT = 8002
+FORMAT = "utf-8"
+
+# Create socket
+server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+# Bind and listen
+server_socket.bind((SERVER_IP, SERVER_PORT))
+server_socket.listen(5)
+
+print("Server is listening...")
+
+# Accept connection
+conn, addr = server_socket.accept()
+print(f"Connected to {addr}")
+
+# Receive file name
+file_name = conn.recv(1024).decode(FORMAT)
+print("File Name:", file_name)
+
+# Open file to write
+with open(file_name, "w") as file:
+    conn.send("File name received".encode(FORMAT))
+
+    # Receive file data
+    data = conn.recv(1024).decode(FORMAT)
+    print("File data received", data);
+
+    conn.send("File data received".encode(FORMAT))
+
+    file.write(data)
+
+conn.close()
+server_socket.close()

@@ -1,0 +1,35 @@
+import numpy as np;
+
+
+c1 = [1,1,1,1]
+c2 =[1,-1,-1,1]
+c3 = [1,1,-1,-1]  
+c4 = [1,-1,1,-1]
+
+d1 = int(input("Enter the value of d1:"))
+d2 = int(input("Enter the value of d2:"))
+d3 = int(input("Enter the value of d3:"))
+d4 = int(input("Enter the value of d4:"))
+
+r1 = np.multiply(c1,d1)
+r2 = np.multiply(c2,d2)
+r3 = np.multiply(c3,d3)
+r4 = np.multiply(c4,d4)
+
+res_channel = r1 + r2 + r3 + r4
+
+print("The result of the channel is: ", res_channel)
+
+channel = int(input("Enter the value of the channel: "))
+if channel == 1:   rc = c1
+elif channel == 2:    rc = c2
+elif channel == 3:    rc = c3
+elif channel == 4:    rc = c4
+else:    print("Invalid channel number")
+
+inner_product = np.multiply(res_channel, rc)
+print("The inner product is: ", inner_product)
+
+data = np.sum(inner_product)/len(inner_product)
+print("The data is: ", data)
+

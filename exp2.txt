@@ -1,0 +1,48 @@
+import numpy as np
+
+# Given values
+total_channels = 30
+subscribers = 15000
+zones = 3
+users_per_channel = 8
+reuse_factor = 7
+radius = 15
+revenue_per_user = 100
+
+# Calculations
+channels_per_cell = total_channels / reuse_factor
+users_per_cell = channels_per_cell * users_per_channel
+
+cells_per_zone = np.ceil(
+    (subscribers / zones) / users_per_cell
+)
+
+total_capacity = (
+    users_per_cell *
+    cells_per_zone *
+    zones
+)
+
+reuse_distance = radius * np.sqrt(3 * reuse_factor)
+
+utilization = (
+    subscribers / total_capacity
+) * 100
+
+revenue = min(
+    subscribers,
+    total_capacity
+) * revenue_per_user
+
+# Output
+print("\nGSM Frequency Reuse Strategy\n")
+
+print("Total Channels   :", total_channels)
+print("Channels/Cell    :", round(channels_per_cell, 2))
+print("Users/Cell       :", round(users_per_cell, 2))
+print("Cells/Zone       :", int(cells_per_zone))
+
+print("Total Capacity   :", int(total_capacity))
+print("Reuse Distance   :", round(reuse_distance, 2))
+print("Utilization      :", round(utilization, 1))
+print("Total Revenue    :", revenue)
